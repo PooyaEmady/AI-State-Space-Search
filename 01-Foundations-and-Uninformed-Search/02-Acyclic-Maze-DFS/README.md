@@ -37,3 +37,26 @@ Install dependencies from the repository root using `python -m pip install -r re
 **Recorded result:** `DFS path computed: 18 steps` in a previous game session. The number of steps depends on the maze.
 
 **Code notes:** The DFS function is between `My Code Start/End`, and additional integration lines are marked `My Change`. The API helpers come from the starter code.
+
+## Quick concept questions
+
+**1. Why did I choose DFS?**  
+This stage needs a valid way out of the maze. DFS can find one by exploring branches, but it does not guarantee the shortest route.
+
+**2. How does a stack behave?**  
+It is LIFO: the last cell added is the first one removed. That makes DFS continue down a branch before trying other saved options.
+
+**3. How are DFS and BFS different?**  
+DFS goes deeper into a branch first, usually with a stack. BFS checks shallower states first, using a queue.
+
+**4. Why do I check `visited` and grid boundaries?**  
+`visited` prevents processing cells again. The boundary check prevents accessing invalid grid indices.
+
+**5. What happens at a dead end?**  
+When there are no new cells to explore from that branch, the algorithm continues with other cells already stored in the stack.
+
+**6. Why do I send `path[1:]` to the game?**  
+The first entry is the starting cell, where the agent already is. I only need to send the later positions as moves.
+
+**7. Will this DFS implementation give me the shortest path?**  
+No. DFS finds a route, not necessarily a minimum-step route. BFS is a better fit for shortest paths in a maze with equal move costs.

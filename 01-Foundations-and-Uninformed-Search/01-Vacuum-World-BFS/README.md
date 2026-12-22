@@ -35,3 +35,23 @@ Install the dependencies from the repository root with `python -m pip install -r
 **Recorded result:** `Victory: True`, `Total Moves: 3` — `suck → right → suck`. Other game states can produce different results.
 
 **Code notes:** My BFS implementation is between `My Code Start/End`, and the game-loop edits are between `My Changes Start/End`. The initial API functions come from the provided starter script.
+
+## Quick concept questions
+
+**1. Why is BFS a good fit here?**  
+Every action has the same cost, and I want the fewest actions needed to clean all rooms. BFS explores plans in order of their length.
+
+**2. How is a queue different from a stack?**  
+A queue is FIFO (first in, first out), so BFS expands older entries first. A stack is LIFO (last in, first out), which is useful for DFS.
+
+**3. Why isn't the agent's position enough to identify a state?**  
+The agent might stand in the same room while a different set of rooms is still dirty. I need both position and remaining dirt.
+
+**4. Why do I use `visited`?**  
+It prevents processing the same state repeatedly and saves unnecessary exploration.
+
+**5. Why does the main loop execute only `path[0]`?**  
+After each action, I fetch the actual game state and plan again based on that updated state.
+
+**6. Does BFS always find the optimal solution?**  
+Not in every problem. It finds a minimum-step solution when actions have equal costs; with different costs, UCS can be a better choice.
