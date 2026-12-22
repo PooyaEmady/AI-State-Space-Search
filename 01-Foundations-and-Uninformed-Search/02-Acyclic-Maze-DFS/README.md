@@ -1,13 +1,39 @@
 # Stage 1-2 — Acyclic Maze Escape (DFS)
 
-**EN:** Find a valid route through a maze using iterative Depth-First Search. The `stack` stores the current cell and the path to it. The solver checks bounds and open cells (`0`), and uses `visited` to avoid exploring processed positions.
+[فارسی](README.fa.md) | **English**
 
-**FA:** در این مرحله از DFS غیر‌بازگشتی برای پیدا کردن یک مسیر از نقطهٔ شروع تا هدف استفاده کردم. `stack` موقعیت فعلی و مسیر طی‌شده را نگه می‌دارد؛ شرط مرزها از خروج از جدول جلوگیری می‌کند و `visited` مانع تکرار بررسی خانه‌ها می‌شود.
+## What is the problem?
 
-- **Goal / هدف:** `[row, col] == goal`
-- **Neighbors / همسایه‌ها:** up, down, left, right / بالا، پایین، چپ، راست
-- **Complexity / پیچیدگی:** Typical DFS graph traversal `O(V+E)` with a visited set and adjacency traversal; **this exact code** uses a list for `visited` and copies paths, so its practical cost can be higher. / DFS استاندارد در گراف `O(V+E)` است، ولی این پیاده‌سازی به‌خاطر لیست `visited` و کپی‌کردن مسیرها هزینهٔ بیشتری دارد.
-- **My additions / بخش‌های افزودهٔ من:** `solve_maze_dfs(...)` and the integration lines marked `My Change`.
-- **Observed run / اجرای ثبت‌شده:** `DFS path computed: 18 steps` in a previously tested session; route length depends on the maze, and DFS does not guarantee the shortest path.
+I need to find a route from the starting cell to the goal in a maze containing walls and dead ends. My code needs to avoid walking outside the grid or through a wall.
 
-**Run / اجرا:** Set your own local credentials in `main.py`, then use `python main.py`.
+## Why I used DFS
+
+**Depth-First Search (DFS)** follows one branch as far as it can, then explores another if necessary. It fits this task because I need **a valid route**, not necessarily the shortest route.
+
+## My implementation
+
+I wrote `solve_maze_dfs(...)` using a **stack**. Each stack item keeps `row`, `col`, and the path to that cell. `stack.pop()` takes the **last** item (LIFO).
+
+For every cell, the solver:
+1. checks whether it reached the goal;
+2. skips the cell if it was visited before;
+3. checks four directions (up, down, left, right);
+4. adds neighbors only if they are inside the grid and `grid[new_row][new_col] == 0`.
+
+After DFS returns a path, the main program sends each step to the game.
+
+## Things I learned
+
+- A stack is what makes this an iterative DFS rather than a recursive one.
+- `visited` prevents processing the same cell repeatedly.
+- Checking boundaries is necessary before reading a grid cell.
+- DFS does **not** guarantee the shortest path.
+- My simple implementation stores complete paths and uses a list for `visited`, so its practical cost is higher than an optimized DFS with parent pointers and a set.
+
+## Run
+
+Install dependencies from the repository root using `python -m pip install -r requirements.txt`. Set the credentials **locally only**, then run `python main.py` from this folder.
+
+**Recorded result:** `DFS path computed: 18 steps` in a previous game session. The number of steps depends on the maze.
+
+**Code notes:** The DFS function is between `My Code Start/End`, and additional integration lines are marked `My Change`. The API helpers come from the starter code.

@@ -1,13 +1,37 @@
 # Stage 1-1 — Vacuum World Clean-up (BFS)
 
-**EN:** Clean all dirty rooms with the fewest actions (`left`, `right`, `suck`) using Breadth-First Search. A state contains the agent position and remaining dirty rooms. The FIFO queue explores action sequences in increasing length; `visited` prevents revisiting processed states.
+[فارسی](README.fa.md) | **English**
 
-**FA:** در این مرحله باید همهٔ خانه‌های کثیف را با کمترین تعداد حرکت تمیز کنم. در BFS هر حالت شامل موقعیت عامل و فهرست خانه‌های کثیف باقی‌مانده است. صف باعث می‌شود مسیرهای کوتاه‌تر زودتر بررسی شوند و `visited` از تکرار حالت‌ها جلوگیری می‌کند.
+## What is the problem?
 
-- **Goal / هدف:** `not current_dirty`
-- **Possible actions / اعمال:** `suck`, `left`, `right`
-- **Complexity / پیچیدگی:** Time `O(b^d)` and space `O(b^d)` in the standard BFS search-tree model; actual runtime also depends on list operations in this implementation. / زمان و حافظهٔ BFS در مدل درخت جست‌وجو به‌صورت کلی `O(b^d)` است.
-- **My additions / بخش‌های افزودهٔ من:** `bfs(...)` and the main-loop block under `My Changes`.
-- **Observed run / اجرای ثبت‌شده:** `Victory: True`, `Total Moves: 3` (`suck → right → suck`) in the previously tested session; results depend on the game state.
+My agent moves through a line of rooms. Some are dirty. It can move `left`, move `right`, or `suck` to clean its current room. The goal is to clean everything using **as few actions as possible**.
 
-**Run / اجرا:** Set your own local credentials in `main.py`, then use `python main.py`.
+## Why I used BFS
+
+**Breadth-First Search (BFS)** explores shorter action sequences before longer ones. Because each move costs one action here, the first solution BFS finds has the minimum number of actions.
+
+Each state in my code is made of:
+- `position`: the agent's current location;
+- `dirty_rooms`: rooms that still need cleaning;
+- `path`: actions taken to reach this state.
+
+## My implementation
+
+In `bfs(...)`, I start by putting the initial state into `queue`. I remove the first item using `pop(0)` so the queue behaves as **FIFO**. If no dirty rooms remain, I return the path. Otherwise, I use `visited` to skip states I've already processed, then add possible `suck`, `left`, and `right` actions.
+
+The main loop reads the live game state, calls BFS again, and sends **only the first action** in the returned plan. After the game updates, it plans again.
+
+### Things I learned
+
+- BFS is a good choice when the task asks for a minimum number of equal-cost actions.
+- The same position with different dirty rooms is a **different state**.
+- `visited` avoids repeated work; the queue controls exploration order.
+- This code uses Python lists for both `queue` and `visited`. It is easy to understand, but not the fastest possible version.
+
+## Run
+
+Install the dependencies from the repository root with `python -m pip install -r requirements.txt`. Fill in the credential placeholders **locally only**, then run `python main.py` from this folder.
+
+**Recorded result:** `Victory: True`, `Total Moves: 3` — `suck → right → suck`. Other game states can produce different results.
+
+**Code notes:** My BFS implementation is between `My Code Start/End`, and the game-loop edits are between `My Changes Start/End`. The initial API functions come from the provided starter script.
